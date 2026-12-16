@@ -1,0 +1,4 @@
+/** Controls overflow, positioning, and sizing for viewport. */
+
+.grid-scroll-frame { flex: 1; min-height: 0; position: relative; }
+.grid-scroll-viewport { position: absolute; inset: 0; overflow: auto; }

@@ -1,0 +1,231 @@
+{
+  "name": "@fae-suite/grid",
+  "version": "0.1.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1F43/fae-grid.git"
+  },
+  "homepage": "https://github.com/1F43/fae-grid#readme",
+  "bugs": {
+    "url": "https://github.com/1F43/fae-grid/issues"
+  },
+  "description": "Data grids and property editors with sorting, filtering, inline editing and spreadsheet export.",
+  "license": "MIT",
+  "keywords": [
+    "data-grid",
+    "property-grid",
+    "typescript",
+    "tables",
+    "spreadsheet",
+    "react",
+    "vue",
+    "angular",
+    "web-components"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "types": "./dist/dom/index.d.ts",
+  "sideEffects": [
+    "**/*.css",
+    "./dist/browser/*.js"
+  ],
+  "files": [
+    "logo.svg",
+    "dist"
+  ],
+  "exports": {
+    "./logo.svg": "./logo.svg",
+    "./data": {
+      "types": "./dist/data/index.d.ts",
+      "import": "./dist/data/index.js"
+    },
+    "./react": {
+      "types": "./dist/types/react/index.d.ts",
+      "browser": "./dist/browser/react.js",
+      "import": "./dist/react/index.js"
+    },
+    ".": {
+      "types": "./dist/dom/index.d.ts",
+      "browser": "./dist/browser/dom.js",
+      "import": "./dist/dom/index.js"
+    },
+    "./dom": {
+      "types": "./dist/dom/index.d.ts",
+      "browser": "./dist/browser/dom.js",
+      "import": "./dist/dom/index.js"
+    },
+    "./dom.css": "./dist/dom/styles.css",
+    "./table-header.css": "./dist/dom/table-header.css",
+    "./vue": {
+      "types": "./dist/vue/index.d.ts",
+      "browser": "./dist/browser/vue.js",
+      "import": "./dist/vue/index.js"
+    },
+    "./angular": {
+      "types": "./dist/angular/index.d.ts",
+      "browser": "./dist/browser/angular.js",
+      "import": "./dist/angular/index.js"
+    },
+    "./element": {
+      "types": "./dist/element/index.d.ts",
+      "browser": "./dist/browser/element.js",
+      "import": "./dist/element/index.js"
+    },
+    "./styles.css": "./dist/dom/styles.css",
+    "./data-grid": {
+      "types": "./dist/dom/dataGrid.d.ts",
+      "browser": "./dist/browser/data-grid.js",
+      "import": "./dist/dom/dataGrid.js"
+    },
+    "./data-grid/react": {
+      "types": "./dist/types/react/data-grid/index.d.ts",
+      "browser": "./dist/browser/data-grid-react.js",
+      "import": "./dist/react/data-grid.js"
+    },
+    "./data-grid.css": "./dist/dom/data-grid.css",
+    "./property-grid": {
+      "types": "./dist/dom/propertyGrid.d.ts",
+      "browser": "./dist/browser/property-grid.js",
+      "import": "./dist/dom/propertyGrid.js"
+    },
+    "./property-grid/react": {
+      "types": "./dist/types/react/property-grid/index.d.ts",
+      "browser": "./dist/browser/property-grid-react.js",
+      "import": "./dist/react/property-grid.js"
+    },
+    "./property-grid.css": "./dist/dom/property-grid.css",
+    "./export": {
+      "types": "./dist/dom/export/index.d.ts",
+      "import": "./dist/dom/export/index.js"
+    },
+    "./export/csv": {
+      "types": "./dist/dom/export/csv.d.ts",
+      "import": "./dist/dom/export/csv.js"
+    },
+    "./export/json": {
+      "types": "./dist/dom/export/json.d.ts",
+      "import": "./dist/dom/export/json.js"
+    },
+    "./export/pdf": {
+      "types": "./dist/dom/export/pdf.d.ts",
+      "import": "./dist/dom/export/pdf.js"
+    },
+    "./export/xlsx": {
+      "types": "./dist/dom/export/xlsx.d.ts",
+      "import": "./dist/dom/export/xlsx.js"
+    },
+    "./data-grid/angular": {
+      "types": "./dist/entries/data-grid-angular.d.ts",
+      "browser": "./dist/browser/data-grid-angular.js",
+      "import": "./dist/entries/data-grid-angular.js"
+    },
+    "./property-grid/angular": {
+      "types": "./dist/entries/property-grid-angular.d.ts",
+      "browser": "./dist/browser/property-grid-angular.js",
+      "import": "./dist/entries/property-grid-angular.js"
+    },
+    "./data-grid/vue": {
+      "types": "./dist/entries/data-grid-vue.d.ts",
+      "browser": "./dist/browser/data-grid-vue.js",
+      "import": "./dist/entries/data-grid-vue.js"
+    },
+    "./property-grid/vue": {
+      "types": "./dist/entries/property-grid-vue.d.ts",
+      "browser": "./dist/browser/property-grid-vue.js",
+      "import": "./dist/entries/property-grid-vue.js"
+    },
+    "./data-grid/element": {
+      "types": "./dist/entries/data-grid-element.d.ts",
+      "browser": "./dist/browser/data-grid-element.js",
+      "import": "./dist/entries/data-grid-element.js"
+    },
+    "./property-grid/element": {
+      "types": "./dist/entries/property-grid-element.d.ts",
+      "browser": "./dist/browser/property-grid-element.js",
+      "import": "./dist/entries/property-grid-element.js"
+    },
+    "./data-grid-column-chooser/react": {
+      "types": "./dist/entries/data-grid-column-chooser-react.d.ts",
+      "browser": "./dist/browser/data-grid-column-chooser-react.js",
+      "import": "./dist/entries/data-grid-column-chooser-react.js"
+    },
+    "./data-grid-column-chooser.css": "./dist/dom/data-grid.css",
+    "./global-filter": {
+      "types": "./dist/entries/global-filter-dom.d.ts",
+      "browser": "./dist/browser/global-filter-dom.js",
+      "import": "./dist/entries/global-filter-dom.js"
+    },
+    "./global-filter.css": "./dist/dom/data-grid.css"
+  },
+  "scripts": {
+    "prebuild": "node scripts/check-source.mjs && node scripts/clean-dist.mjs",
+    "build": "tsc && ngc -p tsconfig.angular.json && tsc -p tsconfig.react.json && node scripts/build-react.mjs",
+    "test": "npm run build && node --test test/*.test.mjs && vitest run --maxWorkers=2",
+    "prepack": "npm run build",
+    "check:package": "npm run build && node scripts/check-package.mjs",
+    "test:browser": "npm run build && node test/browser/grid.mjs",
+    "typecheck": "tsc --noEmit && ngc -p tsconfig.angular.json --noEmit && tsc -p tsconfig.react.json --emitDeclarationOnly false --noEmit",
+    "check:source": "node scripts/check-source.mjs",
+    "postbuild": "node scripts/check-source.mjs --output"
+  },
+  "devDependencies": {
+    "@angular/compiler": "~20.3.0",
+    "@angular/compiler-cli": "~20.3.0",
+    "@angular/core": "~20.3.0",
+    "@angular/platform-browser": "~20.3.36",
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.3",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.5",
+    "esbuild": "^0.27.7",
+    "fflate": "^0.8.3",
+    "jspdf": "^4.2.1",
+    "jsdom": "29.1.1",
+    "playwright-core": "1.65.2",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "rxjs": "^7.8.2",
+    "typescript": "~5.9.3",
+    "vite": "8.4.4",
+    "vitest": "4.1.12",
+    "vue": "^3.5.47"
+  },
+  "dependencies": {
+    "@fae-suite/core": "^0.1.0",
+    "@fae-suite/ui": "^0.1.0"
+  },
+  "peerDependencies": {
+    "@angular/core": ">=20.3 <21",
+    "fflate": "^0.8.3",
+    "jspdf": "^4.2.1",
+    "react": ">=18",
+    "react-dom": ">=18",
+    "vue": "^3.5.0"
+  },
+  "peerDependenciesMeta": {
+    "fflate": {
+      "optional": true
+    },
+    "jspdf": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    },
+    "@angular/core": {
+      "optional": true
+    }
+  },
+  "overrides": {
+    "csstype": "3.2.3"
+  }
+}

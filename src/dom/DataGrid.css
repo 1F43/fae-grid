@@ -1,0 +1,25 @@
+/** Controls text sizing and sizing for data grid. */
+
+@import '@fae-suite/ui/number-input.css';
+@import '@fae-suite/ui/slim-loader.css';
+@import '@fae-suite/grid/table-header.css';
+@import './grid/styles/viewport.css';
+@import './grid/styles/header.css';
+@import './grid/styles/headerFilter.css';
+@import './grid/styles/rows.css';
+@import './grid/styles/cells.css';
+@import './grid/styles/paging.css';
+@import './grid/styles/details.css';
+@import './grid/styles/filter.css';
+
+@property --data-grid-chooser-width { syntax: '<length>'; inherits: true; initial-value: 250px; }
+@property --data-grid-chooser-height { syntax: '<length>'; inherits: true; initial-value: 260px; }
+@property --property-grid-row-height { syntax: '<length>'; inherits: true; initial-value: 32px; }
+
+@layer ui-defaults {
+  :where(:root) {
+    --data-grid-cell-line-height: calc(var(--font-size) + 3 * var(--font-step));
+    --data-grid-cell-height: calc(var(--data-grid-cell-line-height) + 2 * var(--border-width));
+    --data-grid-state-min-height: 72px;
+  }
+}

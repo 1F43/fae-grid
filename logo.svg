@@ -1,0 +1,29 @@
+<!-- Supplies the grid mark used in package branding. -->
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Grid">
+  <style>
+    .grid-pinned-column { fill: var(--logo-grid-pinned-column, #947DF5); }
+    .grid-top-first-cell { fill: var(--logo-grid-top-first-cell, #5540C3); }
+    .grid-top-second-cell { fill: var(--logo-grid-top-second-cell, #5540C3); }
+    .grid-middle-first-cell { fill: var(--logo-grid-middle-first-cell, #5540C3); }
+    .grid-middle-second-cell { fill: var(--logo-grid-middle-second-cell, #5540C3); }
+    .grid-bottom-first-cell { fill: var(--logo-grid-bottom-first-cell, #5540C3); }
+    .grid-bottom-second-cell { fill: var(--logo-grid-bottom-second-cell, #5540C3); }
+    @media (prefers-color-scheme: dark) {
+      .grid-pinned-column { fill: var(--logo-grid-pinned-column, #B5A4FF); }
+      .grid-top-first-cell { fill: var(--logo-grid-top-first-cell, #7961EF); }
+      .grid-top-second-cell { fill: var(--logo-grid-top-second-cell, #7961EF); }
+      .grid-middle-first-cell { fill: var(--logo-grid-middle-first-cell, #7961EF); }
+      .grid-middle-second-cell { fill: var(--logo-grid-middle-second-cell, #7961EF); }
+      .grid-bottom-first-cell { fill: var(--logo-grid-bottom-first-cell, #7961EF); }
+      .grid-bottom-second-cell { fill: var(--logo-grid-bottom-second-cell, #7961EF); }
+    }
+  </style>
+  <path d="M 17 11 H 23 Q 25 11 25 13 V 51 Q 25 53 23 53 H 17 Q 7 53 7 43 V 21 Q 7 11 17 11 Z M 13.5 17 H 18.5 Q 20 17 20 18.5 Q 20 20 18.5 20 H 13.5 Q 12 20 12 18.5 Q 12 17 13.5 17 Z M 13.5 30.5 H 18.5 Q 20 30.5 20 32 Q 20 33.5 18.5 33.5 H 13.5 Q 12 33.5 12 32 Q 12 30.5 13.5 30.5 Z M 13.5 44 H 18.5 Q 20 44 20 45.5 Q 20 47 18.5 47 H 13.5 Q 12 47 12 45.5 Q 12 44 13.5 44 Z" class="grid-pinned-column" fill-rule="evenodd" />
+  <path d="M 31 11 H 38 Q 40 11 40 13 V 22.5 Q 40 24.5 38 24.5 H 31 Q 29 24.5 29 22.5 V 13 Q 29 11 31 11 Z" class="grid-top-first-cell" fill-rule="evenodd" />
+  <path d="M 46 11 H 47 Q 57 11 57 21 V 22.5 Q 57 24.5 55 24.5 H 46 Q 44 24.5 44 22.5 V 13 Q 44 11 46 11 Z" class="grid-top-second-cell" fill-rule="evenodd" />
+  <rect x="29" y="28" width="11" height="8" rx="2" class="grid-middle-first-cell" />
+  <rect x="44" y="28" width="13" height="8" rx="2" class="grid-middle-second-cell" />
+  <path d="M 31 39.5 H 38 Q 40 39.5 40 41.5 V 51 Q 40 53 38 53 H 31 Q 29 53 29 51 V 41.5 Q 29 39.5 31 39.5 Z" class="grid-bottom-first-cell" fill-rule="evenodd" />
+  <path d="M 46 39.5 H 55 Q 57 39.5 57 41.5 V 43 Q 57 53 47 53 H 46 Q 44 53 44 51 V 41.5 Q 44 39.5 46 39.5 Z" class="grid-bottom-second-cell" fill-rule="evenodd" />
+</svg>

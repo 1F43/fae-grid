@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "experimentalDecorators": true, "target": "ES2022", "skipLibCheck": true },
+  "include": ["src/angular/index.ts"],
+  "angularCompilerOptions": { "compilationMode": "partial", "strictTemplates": true }
+}

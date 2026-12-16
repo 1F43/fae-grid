@@ -1,0 +1,163 @@
+/** Controls keyboard focus, hover feedback, and motion for rows. */
+
+.data-grid-body {
+  position: relative;
+  width: var(--data-grid-total-width, 100%);
+  min-width: var(--data-grid-total-width, 100%);
+}
+
+.data-grid.is-column-resizing,
+.data-grid.is-column-resizing * {
+  cursor: col-resize;
+  user-select: none;
+}
+
+.data-grid-row-block {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-width: 100%;
+  overflow: clip;
+  will-change: transform;
+}
+
+.data-grid-row {
+  width: var(--data-grid-total-width, 100%);
+  min-width: var(--data-grid-total-width, 100%);
+  display: grid;
+  grid-template-columns: var(--data-grid-template-columns);
+  align-items: stretch;
+  box-sizing: border-box;
+  overflow: clip;
+  background: var(--surface-primary);
+  box-shadow: inset 0 calc(-1 * var(--border-width)) 0 var(--border-color);
+}
+
+.data-grid-column-spacer {
+  min-width: 0;
+  pointer-events: none;
+}
+
+.data-grid-header-cell.is-fixed-left,
+.data-grid-header-cell.is-fixed-right,
+.data-grid-cell.is-fixed-left,
+.data-grid-cell.is-fixed-right,
+.data-grid-summary-cell.is-fixed-left,
+.data-grid-summary-cell.is-fixed-right {
+  position: sticky;
+  z-index: 2;
+  background: inherit;
+}
+
+.data-grid-header-cell.is-fixed-left,
+.data-grid-cell.is-fixed-left,
+.data-grid-summary-cell.is-fixed-left {
+  left: var(--data-grid-fixed-offset, 0);
+}
+
+.data-grid-header-cell.is-fixed-right,
+.data-grid-cell.is-fixed-right,
+.data-grid-summary-cell.is-fixed-right {
+  right: var(--data-grid-fixed-offset, 0);
+}
+
+.data-grid-cell.is-fixed-left,
+.data-grid-cell.is-fixed-right {
+  background: linear-gradient(var(--data-grid-row-tint, transparent), var(--data-grid-row-tint, transparent)), var(--surface-primary);
+  box-shadow: inset 0 calc(-1 * var(--border-width)) 0 var(--border-color);
+}
+
+.data-grid-header-cell.is-fixed-left,
+.data-grid-header-cell.is-fixed-right {
+  z-index: var(--data-grid-fixed-header-layer, 5);
+}
+
+.data-grid-row.is-clickable { cursor: pointer; }
+
+.data-grid-row:hover {
+  --data-grid-row-tint: var(--hover-background);
+  background: var(--data-grid-row-tint);
+}
+
+.data-grid-row.is-selected {
+  --_selected-row-fill: var(--data-grid-selection-background, var(--selection-highlight-bg, var(--selection-background)));
+  --data-grid-row-tint: var(--_selected-row-fill);
+  background: var(--data-grid-row-tint);
+  box-shadow: inset var(--data-grid-selection-indicator-width, var(--indicator-width-strong)) 0 0 var(--data-grid-selection-indicator, var(--accent-color)), inset 0 calc(-1 * var(--border-width)) 0 var(--border-color);
+}
+
+.data-grid-row.is-selected > .data-grid-cell.is-fixed-left:first-child {
+  box-shadow: inherit;
+}
+
+.data-grid-row-block:focus-visible {
+  outline: none;
+}
+
+.data-grid-row-block:focus-visible > .data-grid-row {
+  outline: var(--focus-ring-width) dashed var(--data-grid-focus-color, var(--focus-ring));
+  outline-offset: calc(-1 * var(--focus-ring-offset-small));
+}
+
+.data-grid-group-cell { block-size: 100%; }
+
+.data-grid-group-row {
+  position: sticky;
+  inset-inline-start: 0;
+  box-sizing: border-box;
+  inline-size: var(--grid-viewport-width, 100%);
+  block-size: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--card-gap);
+  padding-inline: var(--ui-control-padding-x);
+  padding-inline-start: calc(var(--ui-control-padding-x) + var(--data-grid-group-depth) * var(--data-grid-group-indent, var(--icon-size)));
+  border: 0;
+  border-bottom: var(--border-width) solid var(--border-color);
+  border-radius: 0;
+  background-color: var(--data-grid-group-surface, var(--surface-secondary));
+  background-image: linear-gradient(var(--ui-interaction-tint), var(--ui-interaction-tint));
+  color: var(--text-primary);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size);
+  text-align: left;
+  cursor: pointer;
+}
+
+.data-grid-group-row:hover { --ui-interaction-tint: var(--ui-control-hover, var(--interaction-hover-bg)); }
+.data-grid-group-row:active { --ui-interaction-tint: var(--ui-control-pressed, var(--interaction-pressed-bg)); }
+.data-grid-group-row:focus-visible {
+  outline: var(--focus-ring-width) dashed var(--focus-ring);
+  outline-offset: calc(-1 * var(--focus-ring-offset));
+  text-decoration: none;
+}
+.data-grid-group-row > .app-dropdown-chevron { color: var(--text-secondary); }
+.data-grid-group-row[aria-expanded='true'] > .app-dropdown-chevron { color: var(--text-primary); }
+.data-grid-group-row > .app-dropdown-chevron:dir(rtl) { rotate: 180deg; }
+.data-grid-group-row[aria-expanded='true'] > .app-dropdown-chevron:dir(rtl) { rotate: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .data-grid-group-row { transition: --ui-interaction-tint var(--motion-fast) var(--motion-easing); }
+}
+
+.data-grid-group-label {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: var(--font-weight-semibold);
+}
+.data-grid-group-count { margin-inline-start: auto; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.data-grid-group-summary { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.data-grid-group-summary-label { margin-right: var(--space-2); color: var(--text-disabled); }
+
+.data-grid-row.is-selected:hover {
+  --data-grid-row-tint: color-mix(in srgb, var(--_selected-row-fill) 86%, var(--hover-background));
+}
+.data-grid-row.is-clickable:active {
+  --data-grid-row-tint: var(--pressed-background);
+  background: var(--data-grid-row-tint);
+}
+.data-grid-row.is-selected.is-clickable:active {
+  --data-grid-row-tint: color-mix(in srgb, var(--_selected-row-fill) 80%, var(--pressed-background));
+}

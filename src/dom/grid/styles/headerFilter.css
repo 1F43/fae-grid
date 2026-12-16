@@ -1,0 +1,74 @@
+/** Controls keyboard focus, hover feedback, and selection feedback for header filter. */
+
+@layer ui-defaults {
+  :where(:root) {
+    --grid-filter-idle-opacity: .15;
+  }
+}
+
+.data-grid.is-column-resizing .data-grid-filter-button {
+  pointer-events: none;
+  transition: none;
+  background: transparent;
+}
+
+.data-grid.is-column-resizing .data-grid-filter-button:not(.is-active) {
+  opacity: var(--grid-filter-idle-opacity);
+}
+
+.data-grid-filter-button {
+  --ui-filter-icon-size: var(--data-grid-filter-icon-size, var(--icon-size-small));
+  position: absolute;
+  top: 50%;
+  right: min(var(--data-grid-cell-padding-inline), 50%);
+  transform: translateY(-50%);
+  z-index: 2;
+  width: var(--data-grid-filter-button-size, var(--ui-disclosure-size, var(--icon-size-xl)));
+  max-width: calc(100% - min(var(--data-grid-cell-padding-inline), 50%));
+  height: var(--data-grid-filter-button-size, var(--ui-disclosure-size, var(--icon-size-xl)));
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--corner-radius, var(--ui-control-radius));
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  opacity: var(--grid-filter-idle-opacity);
+  overflow: clip;
+  transition: opacity var(--motion-fast) ease, color var(--motion-fast) ease, background-color var(--motion-fast) ease;
+}
+
+.data-grid-header-cell:hover .data-grid-filter-button,
+.data-grid-header-cell:focus-within .data-grid-filter-button,
+.data-grid-filter-button.is-active {
+  opacity: 1;
+}
+
+.data-grid-filter-button:hover,
+.data-grid-filter-button:focus-visible {
+  background: var(--hover-background);
+  color: var(--text-primary);
+}
+
+.data-grid-filter-button.is-active {
+  color: var(--data-grid-filter-indicator, var(--accent-color, var(--text-primary)));
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.data-grid-filter-button.is-active:hover {
+  background: color-mix(in srgb, currentColor 22%, transparent);
+}
+
+.data-grid-filter-button.is-active::after {
+  content: '';
+  position: absolute;
+  inset: var(--space-1) var(--space-1) auto auto;
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.data-grid-filter-button:active:enabled { background: var(--pressed-background); }
+

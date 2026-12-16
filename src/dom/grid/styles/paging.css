@@ -1,0 +1,80 @@
+/** Controls keyboard focus, hover feedback, and disabled states for paging. */
+
+.data-grid-summary-row {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  width: var(--data-grid-total-width, 100%);
+  min-width: var(--data-grid-total-width, 100%);
+  min-height: var(--data-grid-row-height);
+  display: grid;
+  grid-template-columns: var(--data-grid-template-columns);
+  background: var(--surface-secondary);
+  border-top: var(--border-width) solid var(--border-color);
+  box-shadow: var(--grid-paging-shadow, var(--surface-elevation, var(--shadow-medium)));
+}
+
+.data-grid-summary-cell {
+  min-width: 0;
+  min-height: var(--data-grid-row-height);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: calc(var(--space-2) + var(--space-half)) min(var(--space-4), 50%);
+  box-sizing: border-box;
+  overflow: hidden;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.data-grid-summary-cell.is-center { justify-content: center; }
+.data-grid-summary-cell.is-right { justify-content: flex-end; }
+.data-grid-summary-value { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.data-grid-summary-label { margin-right: var(--space-2); color: var(--text-secondary); }
+
+.data-grid-pager {
+  min-height: var(--control-height, var(--ui-control-height));
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  box-sizing: border-box;
+  border-top: var(--border-width) solid var(--border-color);
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+}
+
+.data-grid-pager-count { margin-right: auto; }
+.data-grid-page-size { display: flex; align-items: center; gap: var(--card-gap); }
+.data-grid-pager button {
+  min-height: var(--control-height, var(--ui-control-height));
+  box-sizing: border-box;
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--corner-radius, var(--ui-control-radius));
+  background: var(--surface-primary);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.data-grid-pager button { padding: 0 var(--space-5); cursor: pointer; }
+.data-grid-pager button:hover:not(:disabled) { background: var(--hover-background); }
+.data-grid-pager button:active:not(:disabled) { background: var(--pressed-background); }
+.data-grid-pager button:focus-visible,
+.data-grid-page-size button:focus-visible { outline: var(--focus-ring-width) dashed var(--focus-ring); outline-offset: var(--focus-ring-offset-small); }
+.data-grid-pager button:disabled { color: var(--text-disabled); cursor: default; opacity: var(--disabled-opacity); }
+.data-grid-infinite-loader {
+  position: absolute;
+  bottom: var(--scrollbar-width);
+  left: 50%;
+  transform: translateX(-50%);
+  height: var(--control-height, var(--ui-control-height));
+  z-index: 6;
+  pointer-events: none;
+}
+
+.data-grid-panel-with-footer { min-width: 0; min-height: 0; height: 100%; display: flex; flex-direction: column; }
+.data-grid-panel-with-footer > .data-grid { flex: 1 1 0; min-height: 0; }
+.data-grid-panel-footer { min-height: var(--toolbar-control-height); flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); padding: var(--space-3) var(--space-6); box-sizing: border-box; border-top: var(--border-width) solid var(--border-color); background: var(--surface-secondary); color: var(--text-secondary); font-size: var(--font-size); }

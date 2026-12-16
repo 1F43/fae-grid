@@ -1,0 +1,10 @@
+/** Controls sizing for property grid. */
+
+@import '@fae-suite/ui/checkbox.css';
+@import '@fae-suite/ui/combo-box.css';
+@import '@fae-suite/ui/context-menu.css';
+@import '@fae-suite/ui/search-input.css';
+@import './PropertyGrid.css';
+@import './viewport.css';
+
+ui-property-grid { display: block; height: 100%; min-height: 0; }

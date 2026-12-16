@@ -1,0 +1,140 @@
+/** Controls hover feedback, disabled states, and motion for header. */
+
+.data-grid-header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  width: var(--data-grid-total-width, 100%);
+  min-width: var(--data-grid-total-width, 100%);
+  display: grid;
+  grid-template-columns: var(--data-grid-template-columns);
+  align-items: stretch;
+}
+
+.data-grid-header-cell {
+  overflow: visible;
+}
+
+.data-grid [data-ui-highlight] > .data-grid-header-cell[data-chooser-reveal] {
+  background-color: color-mix(in srgb, var(--accent-color) 32%, var(--surface-elevated));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .data-grid-header-cell[data-chooser-reveal] {
+    transition: background-color var(--motion-fast) var(--motion-easing);
+  }
+}
+
+.data-grid-header-cell[draggable='true'] {
+  cursor: grab;
+}
+
+.data-grid-header-cell[draggable='true']:active {
+  cursor: grabbing;
+}
+
+.data-grid-header-button {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.data-grid-header-cell > .data-grid-table-heading-content {
+  --_heading-padding: min(var(--data-grid-cell-padding-inline), 50%);
+  padding-inline: var(--_heading-padding);
+}
+
+.data-grid-header-cell.is-filterable > .data-grid-table-heading-content {
+  padding-inline-end: min(calc(100% - var(--_heading-padding)),
+    calc(var(--data-grid-cell-padding-inline) + var(--data-grid-filter-button-size, var(--ui-disclosure-size, var(--space-10)))));
+}
+
+.data-grid-header-cell.is-dragging {
+  opacity: var(--disabled-opacity);
+  background: var(--hover-background);
+}
+
+.data-grid-header-cell.is-drop-target {
+  background: var(--hover-background);
+}
+
+.data-grid-header-cell.is-drop-target::before {
+  content: '';
+  position: absolute;
+  inset: var(--space-1) auto var(--space-1) 0;
+  z-index: 4;
+  width: var(--indicator-width);
+  background: var(--accent-color);
+  box-shadow: 0 0 var(--indicator-width) var(--border-color);
+  pointer-events: none;
+}
+
+.data-grid-header-button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.data-grid-header-cell:hover > .data-grid-header-button:where(:enabled) {
+  background: var(--hover-background);
+}
+
+.data-grid-header-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.data-grid-sort-indicator {
+  flex: 0 0 auto;
+  color: var(--text-primary);
+  font-size: calc(var(--font-size) - (3 * var(--font-step)));
+}
+
+.data-grid-resize-handle {
+  --data-grid-resize-hit-width: var(--resize-hit-size);
+  position: absolute;
+  top: 0;
+  right: calc(var(--data-grid-resize-hit-width) / -2);
+  z-index: 6;
+  width: var(--data-grid-resize-hit-width);
+  height: 100%;
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+  pointer-events: auto;
+}
+
+.data-grid-resize-handle::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--space-2) + var(--space-half));
+  bottom: calc(var(--space-2) + var(--space-half));
+  left: 50%;
+  width: var(--border-width);
+  transform: translateX(-50%);
+  opacity: 0;
+}
+
+.data-grid-resize-handle:hover::after,
+.data-grid-resize-handle.is-resizing::after {
+  top: var(--space-1);
+  bottom: var(--space-1);
+  width: var(--indicator-width);
+  background: var(--accent-color);
+  box-shadow: 0 0 var(--indicator-width) var(--border-color);
+  opacity: 1;
+}
+
+.data-grid.is-column-resizing .data-grid-header-button {
+  pointer-events: none;
+  background: transparent !important;
+}
+
+.data-grid-header-button:active:enabled { background: var(--pressed-background); }

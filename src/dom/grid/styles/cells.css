@@ -1,0 +1,129 @@
+/** Controls keyboard focus, hover feedback, and disabled states for cells. */
+
+.data-grid-cell {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--data-grid-cell-padding-block) min(var(--data-grid-cell-padding-inline), 50%);
+  box-sizing: border-box;
+  line-height: var(--data-grid-line-height);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--text-secondary);
+}
+
+.data-grid-cell.is-center {
+  justify-content: center;
+  text-align: center;
+}
+
+.data-grid-cell.is-right {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.data-grid-cell.is-mono {
+  font-family: var(--font-family-base);
+  font-variant-numeric: tabular-nums;
+}
+
+.data-grid-adaptive-date-time {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  container-type: inline-size;
+}
+
+.data-grid-adaptive-date-time > .is-full,
+.data-grid-adaptive-date-time > .is-compact {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.data-grid-adaptive-date-time > .is-compact {
+  display: none;
+}
+
+@container (max-width: 152px) {
+  .data-grid-adaptive-date-time > .is-full {
+    display: none;
+  }
+
+  .data-grid-adaptive-date-time > .is-compact {
+    display: inline;
+  }
+}
+
+.data-grid-inline-editor {
+  width: 100%;
+  min-width: 0;
+  height: var(--data-grid-cell-height);
+  box-sizing: border-box;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: var(--data-grid-cell-line-height);
+  text-align: inherit;
+}
+
+.data-grid-inline-editor:disabled {
+  color: var(--text-disabled);
+  cursor: default;
+}
+
+/* Inline grid editors deliberately override the app-wide form-editor skin.
+   They behave like in-cell DevExpress editors: the cell supplies the visual
+   boundary, while the input itself stays transparent and square. */
+.data-grid input.data-grid-inline-editor {
+  height: var(--data-grid-cell-height);
+  min-height: 0;
+  padding: 0 var(--space-2);
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0;
+  background-color: transparent !important;
+  background-image: linear-gradient(var(--ui-interaction-tint), var(--ui-interaction-tint)) !important;
+  box-shadow: none !important;
+  color: inherit;
+  font: inherit;
+  line-height: var(--data-grid-cell-height);
+}
+
+.data-grid input.data-grid-inline-editor:hover:enabled {
+  --ui-interaction-tint: var(--data-grid-editor-hover, var(--ui-control-hover, var(--interaction-hover-bg)));
+}
+
+.data-grid input.data-grid-inline-editor:focus:enabled {
+  outline: var(--focus-ring-width) dashed var(--field-focus, var(--focus-ring));
+  outline-offset: calc(-1 * var(--focus-ring-offset));
+}
+
+.data-grid input.data-grid-inline-editor[aria-invalid='true'] {
+  outline-color: var(--field-invalid-indicator, var(--danger-color));
+}
+
+.data-grid input.data-grid-inline-editor:active:enabled {
+  --ui-interaction-tint: var(--data-grid-editor-pressed, var(--ui-control-pressed, var(--interaction-pressed-bg)));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .data-grid input.data-grid-inline-editor {
+    transition: --ui-interaction-tint var(--motion-fast) var(--motion-easing);
+  }
+}
+
+.data-grid-cell.is-positive { color: var(--success-color); }
+.data-grid-cell.is-negative { color: var(--danger-color); }
+.data-grid-cell.is-warning { color: var(--warning-color); }
+.data-grid-cell-ellipsis { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.data-grid-danger-action { border: 0; background: transparent; color: var(--danger-color); cursor: pointer; font: inherit; }
+.data-grid-action { border: 0; background: transparent; color: var(--accent-color); cursor: pointer; font: inherit; }

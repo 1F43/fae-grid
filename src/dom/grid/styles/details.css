@@ -1,0 +1,75 @@
+/** Controls overflow, layout, and text sizing for details. */
+
+.data-grid-cell.is-wrapped {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  white-space: normal;
+  line-height: var(--data-grid-line-height);
+  overflow-wrap: anywhere;
+}
+
+.data-grid-cell.is-wrapped > :not(.data-grid-master-expand) {
+  min-width: 0;
+  max-height: calc(var(--data-grid-wrap-lines) * var(--data-grid-line-height));
+  display: -webkit-box;
+  overflow: hidden;
+  line-height: var(--data-grid-line-height);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--data-grid-wrap-lines);
+}
+
+.data-grid-master-expand {
+  width: var(--data-grid-expand-size);
+  height: var(--data-grid-expand-size);
+  min-height: var(--data-grid-expand-size);
+  min-width: var(--data-grid-expand-size);
+  flex: 0 0 var(--data-grid-expand-size);
+}
+
+.data-grid-detail {
+  min-width: 100%;
+  overflow: hidden;
+  background: var(--surface-primary);
+  border-bottom: var(--border-width) solid var(--border-color);
+}
+
+.data-grid-detail-scroll {
+  max-height: var(--data-grid-detail-max-height, calc(var(--control-height) * 16));
+}
+
+.data-grid-state {
+  min-height: var(--data-grid-state-min-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--panel-padding);
+  gap: var(--card-gap);
+  color: var(--text-secondary);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size);
+  text-align: center;
+}
+
+.data-grid-scroll.is-body-loading {
+  display: flex;
+  flex-direction: column;
+}
+
+.data-grid-scroll.is-body-loading > .data-grid-state {
+  flex: 1;
+  min-height: 0;
+  position: sticky;
+  left: 0;
+}
+
+.data-grid-state > :only-child > .slim-loader:only-child {
+  display: flex;
+}
+
+.data-grid-state > .app-hint-message--panel {
+  width: fit-content;
+  max-width: min(100%, var(--panel-hint-max-width));
+}

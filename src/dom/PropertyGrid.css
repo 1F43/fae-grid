@@ -1,0 +1,183 @@
+/** Controls keyboard focus, hover feedback, and motion for property grid. */
+
+@import '@fae-suite/ui/number-input.css';
+@import '@fae-suite/grid/table-header.css';
+@import './grid/styles/header.css';
+@import './grid/styles/headerFilter.css';
+@import './grid/styles/filter.css';
+
+.property-grid {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  color: var(--text-primary);
+  background: var(--surface-primary);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--corner-radius, var(--ui-control-radius));
+  overflow: hidden;
+}
+
+.property-grid-search {
+  padding: calc(var(--space-2) + var(--space-half));
+  border-bottom: var(--border-width) solid var(--border-color);
+  background: var(--surface-primary);
+}
+
+.property-grid-value .property-grid-input {
+  width: 100%;
+  min-width: 0;
+  height: min(var(--property-editor-height, var(--ui-control-height)), var(--property-grid-row-height));
+  max-height: 100%;
+  padding: 0 min(calc(var(--space-3) + var(--space-half)), 50%);
+  overflow: clip;
+  color: var(--text-primary);
+  background: var(--surface-primary);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--corner-radius, var(--ui-control-radius));
+  font: inherit;
+}
+.property-grid-input::-ms-reveal { display: none; }
+
+.property-grid-header,
+.property-grid-row {
+  display: grid;
+  grid-template-columns: var(--data-grid-template-columns, minmax(0, 42fr) minmax(0, 58fr));
+}
+
+.property-grid-header { flex: none; }
+
+.property-grid-row > div {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 calc(var(--space-3) + var(--space-half));
+}
+
+.property-grid-row > div + div {
+  border-left: var(--border-width) solid var(--border-color);
+}
+
+.property-grid-viewport {
+  position: relative;
+  min-width: 100%;
+}
+
+.property-grid-virtual-row {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.property-grid-row {
+  border-bottom: var(--border-width) solid var(--border-color);
+  background: var(--surface-primary);
+}
+
+.property-grid-row:hover {
+  background: var(--surface-primary);
+}
+
+.property-grid-name {
+  justify-content: space-between;
+  gap: var(--card-gap);
+  color: var(--text-secondary);
+}
+
+.property-grid-name > span:first-child,
+.property-grid-readonly {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.property-grid-value {
+  overflow: hidden;
+}
+
+.property-grid-value > * {
+  min-width: 0;
+}
+
+/* Fill the value cell at the editor root, including select/custom wrappers. */
+.property-grid-value > :not(.property-grid-checkbox, .number-input-control__steps) {
+  flex: 1 1 0;
+  width: 100%;
+  min-width: 0 !important;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Value editors are inline; override the shared controls' boxed inline styles.
+   Search fields and portalled picker menus keep their normal treatment. */
+.property-grid-value :is(.property-grid-input, button:not(.number-input-control__steps button)) {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none;
+}
+
+.property-grid-value:has(:enabled):hover {
+  background-color: var(--property-grid-hover, var(--ui-control-hover, var(--interaction-hover-bg)));
+}
+
+.property-grid-value:has(:focus-visible) { outline: var(--focus-ring-width) dashed var(--field-focus, var(--focus-ring)); outline-offset: calc(-1 * var(--focus-ring-offset)); }
+
+.property-grid-checkbox {
+  margin: 0;
+}
+
+.property-grid-category-row { z-index: 1; background: var(--surface-primary); }
+
+.property-grid-category {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-3) + var(--space-half));
+  padding: 0 calc(var(--space-3) + var(--space-half));
+  color: var(--text-primary);
+  background: transparent;
+  border: 0;
+  border-bottom: var(--border-width) solid var(--border-color);
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.property-grid-category:hover { background-color: var(--property-grid-hover, var(--ui-control-hover, var(--interaction-hover-bg))); }
+
+.property-grid-category strong {
+  flex: 1;
+}
+
+.property-grid-category > span:last-child {
+  color: var(--text-secondary);
+}
+
+.property-grid-error {
+  color: var(--danger-color);
+  font-size: calc(var(--font-size) - var(--font-step));
+}
+
+.property-grid-empty {
+  padding: var(--space-8);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.property-grid-category:active,
+.property-grid-value:has(:enabled):active {
+  background-color: var(--property-grid-pressed, var(--ui-control-pressed, var(--interaction-pressed-bg)));
+}
+.property-grid-category:focus-visible { text-decoration: none; outline: var(--focus-ring-width) dashed var(--focus-ring); outline-offset: calc(-1 * calc(var(--focus-ring-offset) + var(--border-width))); }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.property-grid-category, .property-grid-value) {
+    transition: background-color var(--motion-fast) var(--motion-easing);
+  }
+}

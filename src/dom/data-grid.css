@@ -1,0 +1,13 @@
+/** Controls sizing for data grid. */
+
+@import '@fae-suite/ui/accordion.css';
+@import '@fae-suite/ui/checkbox.css';
+@import '@fae-suite/ui/combo-box.css';
+@import '@fae-suite/ui/context-menu.css';
+@import '@fae-suite/ui/mode-toggle.css';
+@import '@fae-suite/ui/search-input.css';
+@import '@fae-suite/ui/temporal-picker.css';
+@import './DataGrid.css';
+@import './viewport.css';
+
+ui-data-grid { display: block; height: 100%; min-height: 0; }

@@ -1,0 +1,4 @@
+/** Loads data grid and property grid styles used by this entry point. */
+
+@import './data-grid.css';
+@import './property-grid.css';
