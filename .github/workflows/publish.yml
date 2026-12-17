@@ -1,0 +1,185 @@
+name: Publish to npm and GitHub
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.plan.outputs.version }}
+      packages: ${{ steps.plan.outputs.packages }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Check release version
+        id: plan
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { execFileSync } from 'node:child_process'
+          import { appendFileSync, readFileSync } from 'node:fs'
+
+          const packages = [
+            ['package.json', '@fae-suite/grid'],
+          ]
+          const root = JSON.parse(readFileSync('package.json'))
+          const { version } = root
+          const stable = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/
+          if (typeof version !== 'string' || !stable.test(version)) throw new Error('Expected a stable release version')
+          const before = process.env.BEFORE
+          if (/^0{40}$/.test(before)) process.exit(0)
+          const old = JSON.parse(execFileSync('git', ['show', before + ':package.json']))
+          if (old.name !== root.name || !stable.test(old.version)) throw new Error('Unexpected previous manifest')
+          if (version === old.version) process.exit(0)
+          const previous = old.version.split('.').map(Number)
+          const next = version.split('.').map(Number)
+          const part = next.findIndex((n, i) => n !== previous[i])
+          if (part < 0 || next[part] < previous[part]) throw new Error('Expected a version increase')
+
+          for (const [file, name] of packages) {
+            const current = JSON.parse(readFileSync(file))
+            if (current.name !== name || current.private || current.version !== version) {
+              throw new Error('Unexpected package or version in ' + file)
+            }
+          }
+          appendFileSync(process.env.GITHUB_OUTPUT, [
+            'version=' + version,
+            'packages=' + packages.map(([, name]) => name).join(' '),
+            'files=' + packages.map(([file]) => file).join(' '),
+            ''
+          ].join('\n'))
+          NODE
+      - name: Test and pack
+        if: steps.plan.outputs.version != ''
+        env:
+          FILES: ${{ steps.plan.outputs.files }}
+        run: |
+          npm ci
+          npm test
+          npm run check:package
+          destination="$RUNNER_TEMP/release"
+          mkdir "$destination"
+          index=0
+          for manifest in $FILES; do
+            archive=$(cd "$(dirname "$manifest")" && npm pack --silent --ignore-scripts --workspaces=false --pack-destination "$destination")
+            mv "$destination/$archive" "$destination/$index.tgz"
+            index=$((index + 1))
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.plan.outputs.version != ''
+        with:
+          name: packages
+          path: ${{ runner.temp }}/release/*.tgz
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: build
+    if: needs.build.outputs.version != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: packages
+          path: release
+      - name: Publish and verify packages in dependency order
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_USERCONFIG: ${{ runner.temp }}/publish.npmrc
+          VERSION: ${{ needs.build.outputs.version }}
+          PACKAGES: ${{ needs.build.outputs.packages }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$NODE_AUTH_TOKEN" ]]; then
+            printf '%s\n' '//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}' > "$NPM_CONFIG_USERCONFIG"
+          fi
+
+          index=0
+          for name in $PACKAGES; do
+            archive="release/$index.tgz"
+            index=$((index + 1))
+            tar -xOf "$archive" package/package.json | node -e '
+              const pkg = JSON.parse(require("node:fs").readFileSync(0))
+              if (pkg.name !== process.argv[1] || pkg.version !== process.env.VERSION || pkg.private) {
+                throw new Error("Unexpected package in archive")
+              }
+            ' "$name"
+
+            integrity=$(node -e '
+              const { createHash } = require("node:crypto")
+              const { readFileSync } = require("node:fs")
+              console.log("sha512-" + createHash("sha512").update(readFileSync(process.argv[1])).digest("base64"))
+            ' "$archive")
+            metadata="https://registry.npmjs.org/${name/\//%2F}/$VERSION"
+            status=$(curl --silent --show-error --max-time 20 --output /dev/null --write-out '%{http_code}' "$metadata")
+            case "$status" in
+              200) echo "$name@$VERSION already published" ;;
+              404) npm publish "$archive" --access public --ignore-scripts --registry=https://registry.npmjs.org/ ;;
+              *) echo "Unexpected npm registry response $status" >&2; exit 1 ;;
+            esac
+
+            deadline=$((SECONDS + 600))
+            while (( SECONDS < deadline )); do
+              if curl --fail --silent --max-time 15 -H 'Cache-Control: no-cache' "$metadata" -o "$RUNNER_TEMP/metadata.json"; then
+                tarball=$(node -e '
+                  const pkg = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"))
+                  if (pkg.dist?.integrity !== process.argv[2]) throw new Error("Published archive does not match")
+                  const url = new URL(pkg.dist.tarball)
+                  if (url.origin !== "https://registry.npmjs.org") throw new Error("Unexpected archive host")
+                  console.log(url.href)
+                ' "$RUNNER_TEMP/metadata.json" "$integrity")
+                if curl --fail --silent --max-time 30 "$tarball" -o "$RUNNER_TEMP/published.tgz"; then
+                  cmp "$archive" "$RUNNER_TEMP/published.tgz"
+                  echo "Verified public download for $name@$VERSION"
+                  continue 2
+                fi
+              fi
+              sleep 5
+            done
+            echo "The public download for $name@$VERSION is unavailable" >&2
+            exit 1
+          done
+
+  release:
+    needs: [build, publish]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ needs.build.outputs.version }}
+      PACKAGES: ${{ needs.build.outputs.packages }}
+    steps:
+      - name: Create GitHub Release
+        run: |
+          tag="v$VERSION"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            target=$(gh api "repos/$GH_REPO/commits/$tag" --jq .sha)
+            [[ "$target" == "$GITHUB_SHA" ]]
+            echo "$tag already released"
+            exit 0
+          fi
+          for name in $PACKAGES; do
+            printf -- '- [%s@%s](https://www.npmjs.com/package/%s/v/%s)\n' "$name" "$VERSION" "$name" "$VERSION"
+          done > notes.md
+          gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --notes-file notes.md
