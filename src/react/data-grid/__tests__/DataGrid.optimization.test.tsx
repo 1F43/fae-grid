@@ -3,6 +3,7 @@
 import React from 'react';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { copyDataGridCsv } from '../../../dom/export/csv';
 import { DataGrid } from '../DataGrid';
 import { DataGridFilterPopup } from '../DataGridFilterPopup';
 import { createDataGridStore } from '../DataGridStore';
@@ -137,6 +138,7 @@ describe('DataGrid optimization regressions with real virtualization', () => {
     let exportNow: () => Promise<void>;
     const view = render(<DataGrid columns={columns} store={store} getRowId={identify}
       remoteOperations={{ sorting: true }} initialSort={[{ id: 'price', desc: true }]}
+      exportOptions={{ exporters: { clipboard: copyDataGridCsv } }}
       getHeaderContextMenuItems={(_context, actions) => {
         exportNow = () => actions.export('clipboard');
         return [];
