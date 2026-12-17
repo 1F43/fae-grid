@@ -17,7 +17,8 @@ const ignored = new Set(['node_modules', 'coverage', 'test-results', 'playwright
 if (!process.argv.includes('--output')) ignored.add('dist');
 
 function check(file, line, number) {
-  const clean = line.replaceAll('\\/', '/').replace(repository, '').replace(reference, '');
+  const clean = line.replaceAll('\\/', '/').replace(repository, '').replace(reference, '')
+    .replaceAll('](https://1f43.github.io/' + brand + '-suite-showcase/', '](/');
   const words = clean.replace(/\b(?:[A-Z]{2} ){10,}/g, '').replaceAll('_', ' ');
   if (privacy.test(line) || clean.toLowerCase().includes(brand) || attribution.test(words) || tools.test(words) || charts.test(words)) {
     throw new Error(relative(root, file) + ':' + number + ' violates the source policy');

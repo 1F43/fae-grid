@@ -15,7 +15,7 @@
 | --- | --- | --- | --- |
 | `npm install @fae-suite/grid @fae-suite/ui` | `pnpm add @fae-suite/grid @fae-suite/ui` | `yarn add @fae-suite/grid @fae-suite/ui` | `bun add @fae-suite/grid @fae-suite/ui` |
 
-[Grid manual](https://github.com/1F43/fae-suite-showcase/blob/main/grid/docs/index.md) · [Showcase](https://github.com/1F43/fae-suite-showcase/blob/main/README.md)
+[Grid manual](https://1f43.github.io/fae-suite-showcase/grid/) · [Showcase](https://1f43.github.io/fae-suite-showcase/products/grid/)
 
 ## Sort two rows
 
