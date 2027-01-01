@@ -1,7 +1,7 @@
-/** Refreshes published suite packages before a build without upgrading third-party dependencies. */
+/** Resolves suite versions for release testing and packaging before npm ci. */
 
 import { execSync } from 'node:child_process';
-import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 
 const scope = '@fae-suite/core'.split('/')[0] + '/';
 const read = file => JSON.parse(readFileSync(file, 'utf8'));
@@ -24,13 +24,8 @@ async function latestVersion(name) {
 const manifest = read('package.json');
 const names = Object.keys(manifest.dependencies)
   .filter(name => name.startsWith(scope));
-// Keep tests and packing on the same versions resolved at the start of a release.
-const lockOnly = process.argv.includes('--lock-only');
-const versions = !lockOnly && process.env.SUITE_BUILD_LOCKED === 'true'
-  ? Object.fromEntries(names.map(name => [name, locked['node_modules/' + name].version]))
-  : Object.fromEntries(await Promise.all(names.map(async name => [name, await latestVersion(name)])));
+const versions = Object.fromEntries(await Promise.all(names.map(async name => [name, await latestVersion(name)])));
 const entries = Object.entries(versions);
-const install = 'npm install --ignore-scripts --no-audit --no-fund --prefer-online';
 
 function upToDate(packages) {
   if (entries.some(([name, version]) => packages['node_modules/' + name]?.version !== version)) return false;
@@ -50,20 +45,6 @@ function checkLock(packages) {
   }
 }
 
-function installed() {
-  return entries.every(([name, version]) => {
-    const file = 'node_modules/' + name + '/package.json';
-    return existsSync(file) && read(file).version === version;
-  });
-}
-
-function installPackages() {
-  // A lock-only install can update npm's hidden cache before it replaces the actual files.
-  rmSync('node_modules/.package-lock.json', { force: true });
-  execSync(install + ' --no-save', { stdio: 'inherit' });
-  if (!installed()) throw Error('The installed suite packages do not match the latest releases.');
-}
-
 function refresh() {
   const source = readFileSync('package.json', 'utf8');
   try {
@@ -72,9 +53,8 @@ function refresh() {
       deps[name] = (deps[name].startsWith('^') ? '^' : '') + version;
     }
     writeFileSync('package.json', JSON.stringify(manifest, null, 2) + '\n');
-    execSync(install + ' --package-lock-only', { stdio: 'inherit' });
+    execSync('npm install --package-lock-only --ignore-scripts --no-audit --no-fund --prefer-online', { stdio: 'inherit' });
     checkLock(read(lockFile).packages);
-    if (!lockOnly) installPackages();
   } catch (error) {
     writeFileSync('package.json', source);
     writeFileSync(lockFile, originalLock);
@@ -83,5 +63,4 @@ function refresh() {
 }
 
 if (!upToDate(locked)) refresh();
-else if (!lockOnly && !installed()) installPackages();
 console.log(entries.map(([name, version]) => name + '@' + version).join(', '));

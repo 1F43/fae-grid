@@ -161,7 +161,7 @@
   },
   "scripts": {
     "prebuild": "node scripts/check-source.mjs && node scripts/clean-dist.mjs",
-    "build": "node scripts/sync-packages.mjs && tsc && ngc -p tsconfig.angular.json && tsc -p tsconfig.react.json && node scripts/build-react.mjs",
+    "build": "tsc && ngc -p tsconfig.angular.json && tsc -p tsconfig.react.json && node scripts/build-react.mjs",
     "test": "npm run build && node --test test/*.test.mjs && vitest run --maxWorkers=2",
     "prepack": "npm run build",
     "check:package": "npm run build && node scripts/check-package.mjs",

@@ -66,9 +66,8 @@ jobs:
         env:
           FILES: ${{ steps.plan.outputs.files }}
         run: |
-          node scripts/sync-packages.mjs --lock-only
+          node scripts/sync-packages.mjs
           npm ci
-          export SUITE_BUILD_LOCKED=true
           npm test
           npm run check:package
           destination="$RUNNER_TEMP/release"
@@ -117,7 +116,7 @@ jobs:
 
           index=0
           for name in $PACKAGES; do
-            archive="release/$index.tgz"
+            archive="./release/$index.tgz"
             index=$((index + 1))
             tar -xOf "$archive" package/package.json | node -e '
               const pkg = JSON.parse(require("node:fs").readFileSync(0))
