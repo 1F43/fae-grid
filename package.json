@@ -226,6 +226,7 @@
     }
   },
   "overrides": {
-    "csstype": "3.2.3"
+    "csstype": "3.2.3",
+    "@fae-suite/core": "$@fae-suite/core"
   }
 }
